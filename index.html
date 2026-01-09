@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real-Time Collaboration Tool</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      background: #dadee3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .editor {
+      width: 500px;
+      background: rgb(245, 202, 202);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    textarea {
+      width: 100%;
+      height: 250px;
+      font-size: 16px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="editor">
+    <h2>worte the content here </h2>
+    <textarea id="textArea" placeholder="Start typing..."></textarea>
+  </div>
+
+  <script>
+    const socket = io();
+    const textArea = document.getElementById("textArea");
+
+    textArea.addEventListener("input", () => {
+      socket.emit("textChange", textArea.value);
+    });
+
+    socket.on("updateText", (text) => {
+      textArea.value = text;
+    });
+  </script>
+
+</body>
+</html>
